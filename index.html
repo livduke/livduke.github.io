@@ -69,11 +69,6 @@
       font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px;
     }
 
-
-    /* hot pink halftone patches
-       Blurry dark blobs + a dot grid are thresholded with contrast(),
-       which turns them into dots that grow where a blob is strongest.
-       A pink layer on top (screen blend) turns the black dots pink. */
     .glow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; isolation: isolate; opacity: .45; }
     .glow .ht { position: absolute; inset: 0; background: #fff; filter: contrast(40); }
     .glow .ht::after {
@@ -202,7 +197,7 @@
     <div class="hero-inner">
       <div class="label" style="justify-content: space-between;">
         <span><span class="dot"></span> <b>livduke.github.io</b></span>
-        <span>Electronic literature / Interactive fiction / Video art</span>
+        <span>Media Research</span>
       </div>
       <div class="logo-box">
         <img class="logo" src="assets/logo.png" alt="Liv Duke"
@@ -221,7 +216,7 @@
   <section class="block" id="about">
     <div class="block-head">
       <div class="label"><span class="dot"></span> <b>01</b> / About</div>
-      <h2>Hello, I'm Liv<span class="p">.</span></h2>
+      <h2>Hey, I'm Liv<span class="p">.</span></h2>
     </div>
     <div class="about">
       <div class="panel">
@@ -235,7 +230,7 @@
       <div class="about-text">
         <div>
           <h3>Code, sound,<br>and image.</h3>
-          <p>I make electronic literature, interactive fiction, and video art. I build stories you move through, with code, sound, and image working together. I'm based in the Philadelphia area.</p>
+          <p>I'm researching new media narrative around crime.</p>
         </div>
         <div class="actions">
           <a class="action primary" href="https://github.com/livduke"><span>GitHub</span><span>&#8599;</span></a>
@@ -264,7 +259,6 @@
     <div class="videos" id="video-list"></div>
   </section>
 
-  <!-- MULTIMEDIA DESIGN PORTFOLIO: the two links below point to your PDF in the assets folder -->
   <section class="block" id="design">
     <div class="block-head">
       <div class="label"><span class="dot"></span> <b>04</b> / Multimedia design / Marketing work</div>
@@ -303,11 +297,7 @@
 </div>
 
 <script>
-  /* =========================================================
-     PROJECTS: add, remove, or reorder entries in this list.
-     repo = "owner/name" on GitHub (makes the Code link)
-     live = link to a playable or live version (optional)
-     ========================================================= */
+
   const PROJECTS = [
     {
       title: "Anthophrenor Alpha",
@@ -332,14 +322,8 @@
     }
   ];
 
-  /* =========================================================
-     VIDEO ART: one entry per piece.
-     url can be a YouTube link, a Vimeo link, or a video file
-     in your repo (for example "videos/my-piece.mp4").
-     Leave url empty to show a placeholder.
-     ========================================================= */
   const VIDEOS = [
-    { title: "Untitled piece one", year: "2026", medium: "Digital video, sound", note: "A short description of the piece.", url: "" },
+    { title: "Anthophrenor Alpha", year: "2025", medium: "Digital video, sound", note: "A prototype to The Anthophrenors.", url: "" },
     { title: "Untitled piece two", year: "2025", medium: "Digital video",        note: "A short description of the piece.", url: "" }
   ];
 
