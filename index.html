@@ -1,0 +1,364 @@
+TEST<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liv Duke</title>
+  <meta name="description" content="Liv Duke. Electronic literature, interactive fiction, and video art.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #0a0a0a;
+      --mute: #6b6b72;
+      --line: #d9d9dd;
+      --pink: #d90166;
+      --pixel: "Silkscreen", "Courier New", monospace;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      --max: 1200px;
+      --pad: clamp(16px, 3vw, 32px);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--mono); font-size: 14px; line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--pink); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+
+    /* tiny uppercase labels */
+    .label {
+      font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute);
+      display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;
+    }
+    .label .dot { width: 6px; height: 6px; background: var(--pink); display: inline-block; }
+    .label b { color: var(--ink); font-weight: 500; }
+
+    /* meta strip */
+    .strip {
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 10px var(--pad); border-bottom: 1px solid var(--line);
+    }
+
+    /* HERO */
+    .hero { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
+    .hero-inner {
+      position: relative; z-index: 1; min-height: min(72vh, 620px);
+      display: grid; grid-template-rows: auto 1fr auto; gap: 24px;
+      padding: var(--pad);
+    }
+    .hero .logo-box { align-self: center; }
+    .hero .logo { width: min(92%, 760px); height: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,.12)); }
+    .tagline {
+      font-family: var(--pixel); font-weight: 700; text-transform: uppercase;
+      font-size: clamp(28px, 5.4vw, 64px); line-height: 1.02; margin: 18px 0 0; letter-spacing: .01em;
+    }
+    .tagline em { font-style: normal; color: var(--pink); }
+    .hero-foot { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bg); border: 1px solid var(--ink);
+      font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px;
+    }
+
+
+    /* hot pink halftone patches
+       Blurry dark blobs + a dot grid are thresholded with contrast(),
+       which turns them into dots that grow where a blob is strongest.
+       A pink layer on top (screen blend) turns the black dots pink. */
+    .glow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; isolation: isolate; opacity: .45; }
+    .glow .ht { position: absolute; inset: 0; background: #fff; filter: contrast(40); }
+    .glow .ht::after {
+      content: ""; position: absolute; inset: 0; opacity: .5;
+      background: radial-gradient(circle, #2a2a2a 0%, #fff 100%) 0 0 / 6px 6px;
+    }
+    .glow::after { content: ""; position: absolute; inset: 0; background: var(--pink); mix-blend-mode: screen; }
+    .glow span {
+      position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 34%, rgba(0, 0, 0, 0) 66%);
+      filter: blur(16px); will-change: transform;
+      animation: drift 24s ease-in-out infinite alternate;
+    }
+    .glow span:nth-child(1) { top: -30%; right: -12%; }
+    .glow span:nth-child(2) { bottom: -38%; left: -14%; width: 55%; animation-duration: 30s; animation-delay: -8s; }
+    .glow span:nth-child(3) { top: 20%; left: 38%; width: 40%; opacity: .6; animation-duration: 19s; animation-delay: -4s; }
+    .glow span:nth-child(4) { bottom: -20%; right: 18%; width: 34%; opacity: .8; animation-duration: 27s; animation-delay: -12s; }
+    @keyframes drift {
+      0%   { transform: translate(0, 0) scale(1); }
+      33%  { transform: translate(-8%, 10%) scale(1.12); }
+      66%  { transform: translate(10%, -6%) scale(.92); }
+      100% { transform: translate(-4%, -10%) scale(1.06); }
+    }
+    @media (prefers-reduced-motion: reduce) { .glow span { animation: none; } }
+
+    /* SECTIONS */
+    section.block { border-bottom: 1px solid var(--line); }
+    .block-head { padding: clamp(40px, 7vw, 80px) var(--pad) clamp(22px, 3vw, 32px); }
+    h2 {
+      font-family: var(--pixel); font-weight: 700; text-transform: uppercase;
+      font-size: clamp(30px, 5vw, 58px); line-height: 1; margin: 14px 0 0;
+    }
+    h2 .p { color: var(--pink); }
+
+    /* ABOUT */
+    .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-top: 1px solid var(--line); }
+    .panel { position: relative; border-right: 1px solid var(--line); }
+    .viewer { position: relative; aspect-ratio: 1; background: #fff; overflow: hidden; }
+    .viewer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .viewer .initials {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-family: var(--pixel); font-weight: 700; font-size: clamp(64px, 12vw, 140px); color: var(--pink); background: #fdf0f6;
+    }
+    .viewer .chip { position: absolute; top: 12px; left: 12px; z-index: 2; }
+    .about-text { padding: clamp(24px, 4vw, 48px) var(--pad); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+    .about-text h3 {
+      font-family: var(--pixel); font-weight: 700; text-transform: uppercase;
+      font-size: clamp(24px, 3.4vw, 40px); line-height: 1.05; margin: 0 0 18px;
+    }
+    .about-text p { margin: 0; max-width: 56ch; color: #2a2a2e; font-size: 15px; }
+    .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .action {
+      display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid var(--ink); padding: 12px 14px;
+      font-size: 12px; letter-spacing: .08em; text-transform: uppercase; transition: background .15s, color .15s, border-color .15s;
+    }
+    .action:hover { background: var(--pink); border-color: var(--pink); color: #fff; }
+    .action.primary { background: var(--pink); border-color: var(--pink); color: #fff; }
+    .action.primary:hover { background: #b00052; border-color: #b00052; }
+
+    /* PROJECTS */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); border-top: 1px solid var(--line); }
+    .card {
+      display: flex; flex-direction: column; gap: 14px; padding: 22px var(--pad) 0;
+      border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-right: -1px; margin-bottom: -1px;
+      transition: background .15s;
+    }
+    .card:hover { background: #fdf2f7; }
+    .card .idx { display: flex; justify-content: space-between; }
+    .card h3 { font-family: var(--pixel); font-weight: 700; text-transform: uppercase; font-size: 22px; line-height: 1.1; margin: 0; }
+    .card p { margin: 0; color: #3a3a3f; font-size: 13px; flex: 1; }
+    .tags { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--pink); }
+    .card-links { display: flex; border-top: 1px solid var(--line); margin: 6px calc(-1 * var(--pad)) 0; }
+    .card-links a {
+      flex: 1; padding: 11px var(--pad); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+      border-right: 1px solid var(--line); display: flex; justify-content: space-between;
+    }
+    .card-links a:last-child { border-right: 0; }
+    .card-links a:hover { background: var(--pink); color: #fff; }
+
+    /* VIDEO */
+    .videos { border-top: 1px solid var(--line); }
+    .video { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); border-bottom: 1px solid var(--line); }
+    .video:last-child { border-bottom: 0; }
+    .frame { position: relative; aspect-ratio: 16 / 9; background: #fff; border-right: 1px solid var(--line); overflow: hidden; }
+    .frame iframe, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .frame .chip { position: absolute; top: 12px; left: 12px; z-index: 2; }
+    .frame .empty {
+      position: absolute; inset: 0; display: grid; place-items: center; z-index: 1;
+      font-family: var(--pixel); text-transform: uppercase; font-size: clamp(14px, 2vw, 20px);
+    }
+    .frame .empty span { background: var(--bg); border: 1px solid var(--ink); padding: 6px 12px; }
+    .v-info { display: flex; flex-direction: column; }
+    .v-cells { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+    .v-cells div { padding: 12px var(--pad); border-right: 1px solid var(--line); }
+    .v-cells div:last-child { border-right: 0; }
+    .v-cells small { display: block; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+    .v-cells strong { font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .v-body { padding: 18px var(--pad) 24px; }
+    .v-body h3 { font-family: var(--pixel); font-weight: 700; text-transform: uppercase; font-size: 22px; line-height: 1.1; margin: 0 0 10px; }
+    .v-body p { margin: 0; color: #3a3a3f; font-size: 13px; }
+
+    /* FOOTER */
+    footer { display: grid; grid-template-columns: repeat(3, 1fr); }
+    footer > * { padding: 14px var(--pad); border-right: 1px solid var(--line); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+    footer > :last-child { border-right: 0; text-align: right; }
+    footer a:hover { color: var(--pink); }
+
+    @media (max-width: 820px) {
+      .hero-inner { min-height: 520px; }
+      .about { grid-template-columns: 1fr; }
+      .panel { border-right: 0; border-bottom: 1px solid var(--line); }
+      .video { grid-template-columns: 1fr; }
+      .frame { border-right: 0; border-bottom: 1px solid var(--line); }
+      footer { grid-template-columns: 1fr; }
+      footer > * { border-right: 0; border-bottom: 1px solid var(--line); text-align: left !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="glow" aria-hidden="true"><div class="ht"><span></span><span></span><span></span><span></span></div></div>
+    <div class="hero-inner">
+      <div class="label" style="justify-content: space-between;">
+        <span><span class="dot"></span> <b>livduke.github.io</b></span>
+        <span>Electronic literature / Interactive fiction / Video art</span>
+      </div>
+      <div class="logo-box">
+        <img class="logo" src="assets/logo.png" alt="Liv Duke"
+             data-alt="assets/Liv%20Duke%20chrome%20logo.png|assets/Liv_Duke_chrome_logo.png|Liv%20Duke%20chrome%20logo.png"
+             onerror="var a=(this.dataset.alt||'').split('|').filter(Boolean);if(a.length){this.dataset.alt=a.slice(1).join('|');this.src=a[0];}else{this.onerror=null;}">
+        <p class="tagline">Stories you <em>move</em><br>through.</p>
+      </div>
+      <div class="hero-foot">
+        <span class="chip">Philadelphia, PA</span>
+        <a class="chip" href="#about">Scroll &darr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT: edit the heading, intro, and buttons here -->
+  <section class="block" id="about">
+    <div class="block-head">
+      <div class="label"><span class="dot"></span> <b>01</b> / About</div>
+      <h2>Hello, I'm Liv<span class="p">.</span></h2>
+    </div>
+    <div class="about">
+      <div class="panel">
+        <!-- Profile picture: put your photo at assets/profile.jpg -->
+        <div class="viewer">
+          <span class="chip">Profile</span>
+          <img src="assets/profile.jpg" alt="Liv Duke"
+               onerror="this.outerHTML='<div class=&quot;initials&quot;>LD</div>'">
+        </div>
+      </div>
+      <div class="about-text">
+        <div>
+          <h3>Code, sound,<br>and image.</h3>
+          <p>I make electronic literature, interactive fiction, and video art. I build stories you move through, with code, sound, and image working together. I'm based in the Philadelphia area.</p>
+        </div>
+        <div class="actions">
+          <a class="action primary" href="https://github.com/livduke"><span>GitHub</span><span>&#8599;</span></a>
+          <a class="action" href="https://livduke.cargo.site"><span>Portfolio</span><span>&#8599;</span></a>
+          <!-- <a class="action" href="mailto:you@example.com"><span>Email</span><span>&#8599;</span></a> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="block" id="projects">
+    <div class="block-head">
+      <div class="label"><span class="dot"></span> <b>02</b> / Selected work / From GitHub</div>
+      <h2>Projects<span class="p">.</span></h2>
+    </div>
+    <div class="grid" id="project-list"></div>
+  </section>
+
+  <!-- VIDEO ART -->
+  <section class="block" id="video">
+    <div class="block-head">
+      <div class="label"><span class="dot"></span> <b>03</b> / Video art / Moving image</div>
+      <h2>Video art<span class="p">.</span></h2>
+    </div>
+    <div class="videos" id="video-list"></div>
+  </section>
+
+  <footer>
+    <span>&copy; <span id="year"></span> Liv Duke</span>
+    <span>Made of text and light</span>
+    <a href="#top">Back to top &uarr;</a>
+  </footer>
+
+</div>
+
+<script>
+  /* =========================================================
+     PROJECTS: add, remove, or reorder entries in this list.
+     repo = "owner/name" on GitHub (makes the Code link)
+     live = link to a playable or live version (optional)
+     ========================================================= */
+  const PROJECTS = [
+    {
+      title: "Anthophrenor Alpha",
+      description: "A noir sci-fi hypertext game you explore in 3D, with sound and voice.",
+      tags: ["Three.js", "Hypertext", "Game"],
+      repo: "livduke/anthophrenoralpha",
+      live: ""
+    },
+    {
+      title: "KMAC Couture 3D",
+      description: "A touch screen display for couture dresses in the Cool Kentucky exhibition.",
+      tags: ["JavaScript", "3D", "Exhibition"],
+      repo: "livduke/KMAC-Couture-3D",
+      live: ""
+    },
+    {
+      title: "Love Song Quiz",
+      description: "A touch screen quiz for the Love & Marriage exhibition at the Frazier History Museum.",
+      tags: ["JavaScript", "Interactive", "Museum"],
+      repo: "livduke/frazier-love-song-quiz",
+      live: ""
+    }
+  ];
+
+  /* =========================================================
+     VIDEO ART: one entry per piece.
+     url can be a YouTube link, a Vimeo link, or a video file
+     in your repo (for example "videos/my-piece.mp4").
+     Leave url empty to show a placeholder.
+     ========================================================= */
+  const VIDEOS = [
+    { title: "Untitled piece one", year: "2026", medium: "Digital video, sound", note: "A short description of the piece.", url: "" },
+    { title: "Untitled piece two", year: "2025", medium: "Digital video",        note: "A short description of the piece.", url: "" }
+  ];
+
+  /* ---------- you shouldn't need to edit below here ---------- */
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pad2 = n => String(n).padStart(2, "0");
+
+  function embed(url) {
+    if (!url) return "";
+    let m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+    if (m) return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+    m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (m) return `<iframe src="https://player.vimeo.com/video/${m[1]}" title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+    return `<video src="${esc(url)}" controls playsinline preload="metadata"></video>`;
+  }
+
+  document.getElementById("project-list").innerHTML = PROJECTS.map((p, i) => `
+    <article class="card">
+      <div class="idx label"><span><b>P.${pad2(i + 1)}</b></span><span>${p.live ? "Live" : "Repo"}</span></div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.description)}</p>
+      <div class="tags">${(p.tags || []).map(esc).join(" / ")}</div>
+      <div class="card-links">
+        ${p.live ? `<a href="${esc(p.live)}"><span>View</span><span>&#8599;</span></a>` : ""}
+        ${p.repo ? `<a href="https://github.com/${esc(p.repo)}"><span>Code</span><span>&#8599;</span></a>` : ""}
+      </div>
+    </article>`).join("");
+
+  document.getElementById("video-list").innerHTML = VIDEOS.map((v, i) => `
+    <article class="video">
+      <div class="frame">
+        <span class="chip">V.${pad2(i + 1)}</span>
+        ${v.url ? embed(v.url) : `<div class="glow" aria-hidden="true"${i % 2 ? ' style="transform: scaleX(-1)"' : ""}><div class="ht"><span></span><span></span><span></span><span></span></div></div><div class="empty"><span>Coming soon</span></div>`}
+      </div>
+      <div class="v-info">
+        <div class="v-cells">
+          <div><small>Year</small><strong>${esc(v.year)}</strong></div>
+          <div><small>Medium</small><strong>${esc(v.medium)}</strong></div>
+        </div>
+        <div class="v-body">
+          <h3>${esc(v.title)}</h3>
+          <p>${esc(v.note)}</p>
+        </div>
+      </div>
+    </article>`).join("");
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+
+</script>
+</body>
+</html>
