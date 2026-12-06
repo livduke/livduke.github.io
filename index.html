@@ -34,7 +34,6 @@
 
     .wrap { max-width: var(--max); margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
 
-    /* tiny uppercase labels */
     .label {
       font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute);
       display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;
@@ -42,13 +41,11 @@
     .label .dot { width: 6px; height: 6px; background: var(--pink); display: inline-block; }
     .label b { color: var(--ink); font-weight: 500; }
 
-    /* meta strip */
     .strip {
       display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       padding: 10px var(--pad); border-bottom: 1px solid var(--line);
     }
 
-    /* HERO */
     .hero { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
     .hero-inner {
       position: relative; z-index: 1; min-height: min(72vh, 620px);
@@ -94,7 +91,6 @@
     }
     @media (prefers-reduced-motion: reduce) { .glow span { animation: none; } }
 
-    /* SECTIONS */
     section.block { border-bottom: 1px solid var(--line); }
     .block-head { padding: clamp(40px, 7vw, 80px) var(--pad) clamp(22px, 3vw, 32px); }
     h2 {
@@ -103,7 +99,6 @@
     }
     h2 .p { color: var(--pink); }
 
-    /* ABOUT */
     .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-top: 1px solid var(--line); }
     .panel { position: relative; border-right: 1px solid var(--line); }
     .viewer { position: relative; aspect-ratio: 1; background: #fff; overflow: hidden; }
@@ -129,7 +124,6 @@
     .action.primary { background: var(--bg); border-color: var(--ink); color: var(--ink); }
     .action.primary:hover { background: var(--pink); border-color: var(--pink); color: #fff; }
 
-    /* PROJECTS */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); border-top: 1px solid var(--line); }
     .card {
       display: flex; flex-direction: column; gap: 14px; padding: 22px var(--pad) 0;
@@ -149,7 +143,6 @@
     .card-links a:last-child { border-right: 0; }
     .card-links a:hover { background: var(--pink); color: #fff; }
 
-    /* VIDEO */
     .videos { border-top: 1px solid var(--line); }
     .video { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); border-bottom: 1px solid var(--line); }
     .video:last-child { border-bottom: 0; }
@@ -171,7 +164,6 @@
     .v-body h3 { font-family: var(--pixel); font-weight: 700; text-transform: uppercase; font-size: 22px; line-height: 1.1; margin: 0 0 10px; }
     .v-body p { margin: 0; color: #3a3a3f; font-size: 13px; }
 
-    /* FOOTER */
     footer { display: grid; grid-template-columns: repeat(3, 1fr); }
     footer > * { padding: 14px var(--pad); border-right: 1px solid var(--line); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
     footer > :last-child { border-right: 0; text-align: right; }
@@ -191,7 +183,6 @@
 <body>
 <div class="wrap" id="top">
 
-  <!-- HERO -->
   <header class="hero">
     <div class="glow" aria-hidden="true"><div class="ht"><span></span><span></span><span></span><span></span></div></div>
     <div class="hero-inner">
@@ -212,7 +203,6 @@
     </div>
   </header>
 
-  <!-- ABOUT: edit the heading, intro, and buttons here -->
   <section class="block" id="about">
     <div class="block-head">
       <div class="label"><span class="dot"></span> <b>01</b> / About</div>
@@ -220,7 +210,6 @@
     </div>
     <div class="about">
       <div class="panel">
-        <!-- Profile picture: put your photo at assets/profile.jpg -->
         <div class="viewer">
           <span class="chip">Profile</span>
           <img src="assets/profile.jpg" alt="Liv Duke"
@@ -235,13 +224,11 @@
         <div class="actions">
           <a class="action primary" href="https://github.com/livduke"><span>GitHub</span><span>&#8599;</span></a>
           <a class="action" href="https://livduke.cargo.site"><span>Portfolio</span><span>&#8599;</span></a>
-          <!-- <a class="action" href="mailto:you@example.com"><span>Email</span><span>&#8599;</span></a> -->
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
   <section class="block" id="projects">
     <div class="block-head">
       <div class="label"><span class="dot"></span> <b>02</b> / Selected work / From GitHub</div>
@@ -250,7 +237,7 @@
     <div class="grid" id="project-list"></div>
   </section>
 
-  <!-- VIDEO ART -->
+  <!--
   <section class="block" id="video">
     <div class="block-head">
       <div class="label"><span class="dot"></span> <b>03</b> / Video art / Moving image</div>
@@ -258,6 +245,7 @@
     </div>
     <div class="videos" id="video-list"></div>
   </section>
+  -->
 
   <footer>
     <span>&copy; <span id="year"></span> Liv Duke</span>
@@ -298,7 +286,6 @@
     { title: "Untitled piece two", year: "2025", medium: "Digital video",        note: "A short description of the piece.", url: "" }
   ];
 
-  /* ---------- you shouldn't need to edit below here ---------- */
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pad2 = n => String(n).padStart(2, "0");
 
@@ -323,7 +310,8 @@
       </div>
     </article>`).join("");
 
-  document.getElementById("video-list").innerHTML = VIDEOS.map((v, i) => `
+  const videoList = document.getElementById("video-list");
+  if (videoList) videoList.innerHTML = VIDEOS.map((v, i) => `
     <article class="video">
       <div class="frame">
         <span class="chip">V.${pad2(i + 1)}</span>
@@ -342,7 +330,6 @@
     </article>`).join("");
 
   document.getElementById("year").textContent = new Date().getFullYear();
-
 
 </script>
 </body>
